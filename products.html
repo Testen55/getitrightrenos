@@ -5,213 +5,361 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Store &amp; Packages — Get It Right Renovations Inc.</title>
 <meta name="description" content="The Get It Right Store — products the installers themselves spec, sold by Get It Right Renovations Inc. and installed and coordinated by the company. Peel &amp; the GTA.">
+<link rel="icon" href="images/logo.png">
 <style>
-  /* Brand palette mirrored from the company site: blue #0d6fb8, green #0a9b4d */
-  :root {
-    --blue: #0d6fb8; --blue-dark: #0a4d80; --green: #0a9b4d; --green-dark: #077a3c;
-    --ink: #1c2733; --muted: #5a6a78; --light: #f4f7fa; --border: #dbe4ec; --footer-bg: #12222f;
+  :root{
+    --ink:#2c1e10; --ink-soft:#5d4a33;
+    --paper:#fbf6ec; --accent:#b07d2b; --accent-dark:#7d5514; --accent-deep:#221503;
+    --gold:#c9a24b; --gold-soft:#f3e5c3;
+    --muted:#8a7663; --card:#ffffff; --line:#e9dcc4;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
-  img { max-width: 100%; display: block; }
-  a { color: var(--blue); }
-  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5em; }
-  h1 { font-size: 2.3rem; } h2 { font-size: 1.6rem; } h3 { font-size: 1.12rem; }
-  p { margin: 0 0 1em; }
-  .section { padding: 52px 0; }
-  .section.alt { background: var(--light); }
-  .section-head { max-width: 760px; margin-bottom: 26px; }
-  .section-head p { color: var(--muted); margin: 0; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.55;}
+  img{display:block; max-width:100%;}
+  a{color:var(--accent-dark);}
 
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; font-size: 1rem; }
-  .btn:hover { background: var(--green-dark); }
-  .btn.blue { background: var(--blue); }
-  .btn.blue:hover { background: var(--blue-dark); }
-  .btn.small { padding: 9px 16px; font-size: 0.92rem; }
+  /* ---------- sticky top bar ---------- */
+  .topbar{position:sticky; top:0; z-index:60; background:rgba(34,21,3,.97); color:#f6ecd9;
+    display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.5rem 1rem;}
+  .topbar .brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:#f6ecd9; min-width:0;}
+  .topbar .brand img{height:34px; width:auto; background:#fff; border-radius:6px; padding:2px;}
+  .topbar .brand span{font-size:1rem; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .topbar .brand strong{color:var(--gold);}
+  .topbar a.call{flex:none; background:var(--gold); color:#2c1e10; font-family:Arial,Helvetica,sans-serif; font-weight:700;
+    font-size:.92rem; text-decoration:none; border-radius:999px; padding:.45rem 1rem;}
+  .nav-toggle{display:none; background:none; border:1px solid rgba(246,236,217,.4); color:#f6ecd9; border-radius:8px;
+    font-size:1.05rem; padding:.3rem .6rem; cursor:pointer;}
+  .main-nav{background:var(--accent-deep);}
+  .main-nav ul{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; max-width:72rem; margin:0 auto;}
+  .main-nav a{display:block; padding:.6rem .95rem; color:#efe3cb; text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:.95rem;}
+  .main-nav a:hover{color:var(--gold);}
+  .main-nav a[aria-current="page"]{color:var(--gold); font-weight:700;}
+  .main-nav a.btn-nav{background:var(--gold); color:#2c1e10; font-weight:700; border-radius:999px; margin:.35rem .4rem; padding:.35rem 1rem;}
+  @media (max-width:900px){
+    .nav-toggle{display:block;}
+    .main-nav{display:none;}
+    .main-nav.open{display:block;}
+    .main-nav ul{flex-direction:column; padding:.4rem 0 .7rem;}
+    .main-nav a{padding:.55rem 1.2rem;}
+    .topbar .brand span{font-size:.88rem;}
+    .hide-sm{display:none;}
+  }
 
-  /* Slim header */
-  .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); }
-  .header-inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  .brand-name { font-weight: 800; font-size: 1.12rem; color: var(--blue-dark); text-decoration: none; }
-  .brand-name span { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-  .header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .header-phone { font-weight: 800; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
-  .main-nav ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
-  .main-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-  .main-nav a:hover { color: var(--blue); }
+  /* ---------- hero ---------- */
+  .hero{position:relative; color:#fff; text-align:center; overflow:hidden;}
+  .hero .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .hero .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,18,2,.66) 0%, rgba(34,21,3,.55) 45%, rgba(30,18,2,.85) 100%);}
+  .hero-inner{position:relative; padding:4.8rem 1.2rem 3.8rem; max-width:48rem; margin:0 auto;}
+  .kicker{font-family:Arial,Helvetica,sans-serif; font-size:.8rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold);}
+  .hero h1{font-size:2.9rem; line-height:1.08; margin:.7rem 0 .5rem; text-shadow:0 2px 18px rgba(0,0,0,.4);}
+  .hero .sub{font-size:1.18rem; color:#f7ecd7; max-width:36rem; margin:0 auto;}
+  .cta-row{margin-top:1.9rem; display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.9rem 1.8rem; border-radius:999px; text-decoration:none;
+    font-size:1.05rem; font-family:Arial,Helvetica,sans-serif; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,.25); border:none; cursor:pointer;}
+  .btn-call{background:var(--gold); color:#2c1e10;}
+  .btn-ghost{border:2px solid #fdf6ec; color:#fdf6ec; background:rgba(255,255,255,.08); box-shadow:none;}
+  .btn-dark{background:var(--accent-deep); color:#f6ecd9;}
+  .btn.blue{background:var(--accent-deep); color:#f6ecd9;}
+  .btn.small{padding:.55rem 1.2rem; font-size:.95rem;}
+  .hero-note{position:relative; margin-top:1.4rem; font-family:Arial,Helvetica,sans-serif; font-size:.98rem; color:#f1e5cd;}
+  .hero-note a{color:var(--gold); font-weight:700;}
+  .hero-points{position:relative; background:var(--accent-deep); color:#f3e8d2; font-family:Arial,Helvetica,sans-serif;
+    font-size:.92rem; display:flex; justify-content:center; flex-wrap:wrap;}
+  .hero-points span{padding:.65rem 1.1rem;}
+  .hero-points span + span{border-left:1px solid rgba(246,236,217,.25);}
+  .hero-points strong{color:var(--gold);}
+  @media (max-width:560px){
+    .hero-points{flex-direction:column; align-items:stretch; text-align:center;}
+    .hero-points span + span{border-left:none; border-top:1px solid rgba(246,236,217,.25);}
+    .hero h1{font-size:2.2rem;}
+  }
 
-  /* Hero */
-  .hero { background: linear-gradient(120deg, #082032 0%, var(--blue-dark) 70%, var(--blue) 100%); color: #fff; padding: 58px 0 50px; }
-  .hero h1 { margin-bottom: 10px; }
-  .hero p.lede { font-size: 1.14rem; color: #e6eef4; max-width: 680px; margin-bottom: 18px; }
-  .flash-line { display: inline-block; background: var(--green); color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px; font-size: 0.98rem; }
-  .trust-bar { background: var(--light); border-bottom: 1px solid var(--border); }
-  .trust-bar ul { display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: center; list-style: none; margin: 0; padding: 13px 20px; font-weight: 600; font-size: 0.95rem; }
-  .trust-bar li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+  main{max-width:66rem; margin:0 auto; padding:2.6rem 1.2rem 0;}
+  .section-head{text-align:center; margin-bottom:1.5rem;}
+  .section-head .kicker{color:var(--accent);}
+  .section-head h2{font-size:1.9rem; color:var(--accent-dark); margin-top:.3rem;}
+  .section-head p{color:var(--ink-soft); max-width:38rem; margin:.4rem auto 0; font-size:1.02rem; font-family:Arial,Helvetica,sans-serif;}
 
-  /* Cards */
-  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
-  .card h3 { color: var(--blue-dark); }
-  .card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.7em; }
-  .card .pkg-price { color: var(--ink); font-weight: 600; }
-  .card .pkg-btn { margin: auto 0 0; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .card figure { margin: -20px -20px 16px; border-bottom: 1px solid var(--border); background: #f7fafc; border-radius: 12px 12px 0 0; overflow: hidden; }
-  .card figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-  .ph { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: repeating-linear-gradient(45deg, #eef3f7, #eef3f7 14px, #e6edf3 14px, #e6edf3 28px); color: var(--blue-dark); font-weight: 700; font-size: 1.02rem; }
-  .rec-tag { display: inline-block; background: var(--green); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; align-self: flex-start; }
-  .es-tag { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; align-self: flex-start; }
-  .card .trade-line { font-size: 0.9rem; }
-  .card .deliver-line { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
-  .card .fee-line { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  /* ---------- service cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1.3rem;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:0 8px 24px rgba(90,60,10,.09); display:flex; flex-direction:column; text-decoration:none;}
+  .card .photo{height:12.5rem; overflow:hidden;}
+  .card .photo img{width:100%; height:100%; object-fit:cover;}
+  .card .photo-ink{height:12.5rem; background:linear-gradient(150deg, var(--accent-deep), #4a3208 75%);
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .card .photo-ink::after{content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, rgba(201,162,75,.07) 0 14px, transparent 14px 28px);}
+  .card .photo-ink span{font-size:4.2rem; color:var(--gold); font-family:Georgia,'Times New Roman',serif; position:relative; z-index:1;}
+  .card .body{padding:1.25rem 1.4rem 1.45rem; display:flex; flex-direction:column; gap:.55rem; flex:1;}
+  .card h3{font-size:1.28rem; color:var(--accent-dark);}
+  .card p{font-family:Arial,Helvetica,sans-serif; font-size:.97rem; color:#463827; flex:1;}
+  .card .go{font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.97rem; color:var(--accent-dark);}
 
-  /* How it works */
-  .steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-  .step { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .step .num { display: inline-block; background: var(--blue); color: #fff; font-weight: 800; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; margin-bottom: 10px; }
-  .step h3 { color: var(--blue-dark); }
-  .step p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  /* ---------- story band ---------- */
+  .story{margin-top:3rem; background:linear-gradient(150deg, var(--accent-deep), #4a3208 78%); border-radius:18px;
+    color:#fdf6ec; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; box-shadow:0 10px 28px rgba(90,60,10,.2);}
+  .story .photo{position:relative;}
+  .story .photo img{width:100%; height:100%; object-fit:cover; min-height:16rem;}
+  .story .photo figcaption{position:absolute; left:0; right:0; bottom:0; padding:.5rem .9rem; font-family:Arial,Helvetica,sans-serif;
+    font-size:.82rem; color:#f6ecd9; background:linear-gradient(180deg, transparent, rgba(20,12,0,.75));}
+  .story .txt{padding:2.2rem 2rem; display:flex; flex-direction:column; justify-content:center; gap:.8rem;}
+  .story h2{font-size:1.8rem;}
+  .story p{font-family:Arial,Helvetica,sans-serif; font-size:1rem; color:#f3e8d2;}
+  .story .btn{align-self:flex-start; box-shadow:none;}
+  @media (max-width:700px){ .story{grid-template-columns:1fr;} .story .photo img{height:15rem; min-height:0;} }
 
-  .cta-band { background: var(--blue-dark); color: #fff; text-align: center; }
-  .cta-band p { color: #d5e6f2; }
-  .cta-band a.mail { color: #fff; font-weight: 700; }
+  /* ---------- estimator ---------- */
+  .estimator{background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.8rem;
+    box-shadow:0 10px 28px rgba(90,60,10,.1); max-width:52rem; margin:0 auto;}
+  .est-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem; margin-bottom:1.2rem;}
+  .estimator label{display:block; font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.9rem; color:var(--ink-soft); margin-bottom:.35rem;}
+  .estimator select{width:100%; padding:.65rem .7rem; border:1px solid var(--line); border-radius:10px; font-size:1rem; background:#fffdf8; color:var(--ink);}
+  .est-result{margin-top:1.3rem; background:var(--gold-soft); border:1px solid var(--gold); border-radius:14px; padding:1.2rem 1.3rem;}
+  .est-range{font-size:1.7rem; font-weight:700; color:var(--accent-dark);}
+  .est-for{font-family:Arial,Helvetica,sans-serif; color:var(--ink-soft); margin:.2rem 0 .6rem;}
+  .est-disclaimer{font-family:Arial,Helvetica,sans-serif; font-size:.88rem; color:var(--ink-soft);}
+  .est-cta{margin-top:1rem;}
+  .footnote{font-family:Arial,Helvetica,sans-serif; font-size:.9rem; color:var(--muted); max-width:52rem; margin:14px auto 0;}
 
-  .site-footer { background: var(--footer-bg); color: #c9d6e0; padding: 40px 0 26px; }
-  .site-footer h3 { color: #fff; font-size: 1.05rem; }
-  .site-footer a { color: #fff; }
-  .site-footer p { font-size: 0.95rem; margin-bottom: 8px; }
-  .smallprint { border-top: 1px solid rgba(255,255,255,0.16); margin-top: 24px; padding-top: 18px; font-size: 0.82rem; color: #8fa5b5; max-width: 900px; }
-  @media (max-width: 640px) { h1 { font-size: 1.9rem; } .hero { padding: 42px 0 38px; } }
+  /* ---------- gallery ---------- */
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem;}
+  .gallery figure{border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(90,60,10,.1); background:#fff;}
+  .gallery img{width:100%; height:11.5rem; object-fit:cover;}
+  .gallery figcaption{font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:var(--muted); text-align:center; padding:.55rem .4rem;}
+  @media (max-width:640px){ .gallery{grid-template-columns:1fr 1fr;} .gallery figure:last-child{grid-column:1 / -1;} .gallery img{height:9.5rem;} }
+  .gallery-link{text-align:center; margin-top:1.2rem; font-family:Arial,Helvetica,sans-serif; font-weight:700;}
+
+  /* ---------- feature ---------- */
+  .feature{margin-top:3rem;}
+  .feature figure{border-radius:18px; overflow:hidden; box-shadow:0 12px 30px rgba(90,60,10,.16); background:#fff;}
+  .feature img{width:100%; height:auto;}
+  .feature figcaption{font-family:Arial,Helvetica,sans-serif; font-size:.9rem; color:var(--muted); text-align:center; padding:.6rem .5rem;}
+
+  /* ---------- review ---------- */
+  .review-card{max-width:44rem; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:2rem 2.2rem; box-shadow:0 10px 28px rgba(90,60,10,.1); text-align:center;}
+  .review-quote{font-size:3rem; line-height:.6; color:var(--gold); font-family:Georgia,serif;}
+  .review-card blockquote{font-size:1.25rem; font-style:italic; color:var(--ink); margin:.8rem 0;}
+  .review-source{font-family:Arial,Helvetica,sans-serif; color:var(--muted); font-size:.95rem;}
+  .center{text-align:center;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{margin-top:3rem; background:linear-gradient(150deg, var(--accent-deep), #4a3208 80%); border-radius:18px;
+    color:#fdf6ec; text-align:center; padding:2.6rem 1.6rem; box-shadow:0 10px 28px rgba(90,60,10,.2);}
+  .cta-band h2{font-size:1.9rem; margin-bottom:.5rem;}
+  .cta-band p{font-family:Arial,Helvetica,sans-serif; color:#f3e8d2; max-width:36rem; margin:0 auto .8rem;}
+  .cta-band a.mail{color:var(--gold); font-weight:700;}
+
+  /* ---------- footer ---------- */
+  footer.site-footer{margin-top:3rem; background:var(--accent-deep); color:#e9dcc0; padding:2.4rem 1rem 2.2rem;}
+  .footer-inner{max-width:66rem; margin:0 auto;}
+  .footer-inner .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.6rem;}
+  footer.site-footer h3{color:var(--gold); font-size:1.05rem; margin-bottom:.6rem;}
+  footer.site-footer p{font-family:Arial,Helvetica,sans-serif; font-size:.94rem; margin-bottom:.45rem;}
+  footer.site-footer a{color:var(--gold); text-decoration:none; font-weight:700;}
+  .footer-brand img{height:52px; width:auto; background:#fff; border-radius:8px; padding:4px;}
+  .newsletter{margin-top:2rem; border-top:1px solid rgba(246,236,217,.2); padding-top:1.6rem;}
+  .newsletter-form{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.7rem; align-items:flex-start;}
+  .newsletter-form input[type="email"]{flex:1 1 16rem; padding:.65rem .8rem; border-radius:10px; border:1px solid var(--line); font-size:1rem;}
+  .newsletter-consent{flex-basis:100%; font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:#cdbd97; display:flex; gap:.5rem; align-items:flex-start;}
+  .smallprint{margin-top:1.8rem; border-top:1px solid rgba(246,236,217,.2); padding-top:1rem; text-align:center;
+    font-family:Arial,Helvetica,sans-serif; font-size:.85rem; color:#cdbd97;}
+
+  /* ---------- sticky call ---------- */
+  .sticky-call{position:fixed; left:0; right:0; bottom:0; z-index:55; display:none; background:rgba(34,21,3,.97);}
+  .sticky-call a{flex:1; text-align:center; padding:.85rem .5rem; font-family:Arial,Helvetica,sans-serif; font-weight:700; text-decoration:none; font-size:1rem;}
+  .sticky-call .sc-call{background:var(--gold); color:#2c1e10;}
+  .sticky-call .sc-est{color:#f6ecd9;}
+  @media (max-width:700px){ .sticky-call{display:flex;} body{padding-bottom:3rem;} }
+
+  /* ---------- inner pages (phase 2) ---------- */
+  .hero-ink{background:linear-gradient(150deg, var(--accent-deep), #4a3208 82%);}
+  .hero-ink .hero-inner{padding:3.8rem 1.2rem 3.2rem;}
+  .lead{font-size:1.13rem; color:var(--ink-soft); max-width:52rem; margin:0 auto; text-align:center; font-family:Arial,Helvetica,sans-serif;}
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.7rem 1.8rem; box-shadow:0 8px 24px rgba(90,60,10,.09);}
+  .panel h2{font-size:1.5rem; color:var(--accent-dark); margin-bottom:.6rem;}
+  .panel h3{font-size:1.2rem; color:var(--accent-dark); margin-bottom:.4rem;}
+  .panel p{font-family:Arial,Helvetica,sans-serif; font-size:1rem; color:#463827; margin-bottom:.7rem;}
+  .panel p:last-child{margin-bottom:0;}
+  .ticks{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.3rem;}
+  .tick-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.5rem 1.5rem; box-shadow:0 8px 24px rgba(90,60,10,.09);}
+  .tick-card .tick{font-size:1.5rem; color:var(--accent); font-family:Arial,Helvetica,sans-serif; font-weight:700;}
+  .tick-card h3{font-size:1.2rem; color:var(--accent-dark); margin:.35rem 0 .45rem;}
+  .tick-card p{font-family:Arial,Helvetica,sans-serif; font-size:.97rem; color:#463827;}
+  ul.checklist, ul.crosslist{list-style:none; font-family:Arial,Helvetica,sans-serif; font-size:1rem; color:#463827;}
+  ul.checklist li, ul.crosslist li{padding:.45rem 0 .45rem 1.9rem; position:relative;}
+  ul.checklist li::before{content:"\2714"; position:absolute; left:0; color:var(--accent); font-weight:700;}
+  ul.crosslist li::before{content:"\2717"; position:absolute; left:0; color:#a33; font-weight:700;}
+  .duo2{display:grid; grid-template-columns:1.2fr .8fr; gap:1.3rem; align-items:start;}
+  @media (max-width:820px){ .duo2{grid-template-columns:1fr;} }
+  .form-wrap{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.7rem 1.8rem; box-shadow:0 8px 24px rgba(90,60,10,.09);}
+  .form-wrap h2{font-size:1.5rem; color:var(--accent-dark); margin-bottom:.6rem;}
+  .form-wrap > p{font-family:Arial,Helvetica,sans-serif; font-size:1rem; color:#463827; margin-bottom:1rem;}
+  .form-wrap form > div{margin-bottom:1rem;}
+  .form-wrap label{display:block; font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.92rem; color:var(--ink-soft); margin-bottom:.35rem;}
+  .form-wrap .optional{font-weight:400; color:var(--muted);}
+  .form-wrap input[type="text"], .form-wrap input[type="email"], .form-wrap input[type="tel"], .form-wrap select, .form-wrap textarea{width:100%; padding:.65rem .7rem; border:1px solid var(--line); border-radius:10px; font-size:1rem; background:#fffdf8; color:var(--ink); font-family:Arial,Helvetica,sans-serif;}
+  .form-wrap textarea{min-height:7rem; resize:vertical;}
+  .form-wrap .check-field label{display:flex; gap:.55rem; align-items:flex-start; font-weight:400; color:#463827;}
+  .form-wrap .check-field input{margin-top:.25rem;}
+  .form-wrap form .btn{background:var(--accent-deep); color:#f6ecd9;}
+  .faq details{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.4rem; margin-bottom:.9rem; box-shadow:0 6px 18px rgba(90,60,10,.07);}
+  .faq summary{font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:1.02rem; color:var(--accent-dark); cursor:pointer;}
+  .faq details p{font-family:Arial,Helvetica,sans-serif; font-size:.98rem; color:#463827; margin-top:.6rem;}
+  .card .photo.contain{background:#fff;}
+  .card .photo.contain img{object-fit:contain; padding:1rem;}
+  .card.prod p{flex:none;}
+  .card .tag{align-self:flex-start; font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:.82rem; padding:.3rem .8rem; border-radius:999px; margin-bottom:.5rem;}
+  .card .tag-rec{background:var(--gold); color:#2c1e10;}
+  .card .tag-es{background:var(--accent-deep); color:#f6ecd9;}
+  .card .pkg-price{font-weight:700; color:var(--ink);}
+  .card .trade-line, .card .deliver-line, .card .fee-line{font-size:.92rem;}
+  .card .deliver-line, .card .fee-line{font-weight:700; color:var(--ink);}
+  .card .pkg-btn{margin-top:auto; padding-top:.6rem; display:flex; gap:.6rem; flex-wrap:wrap;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:1.3rem;}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.6rem; box-shadow:0 8px 24px rgba(90,60,10,.09);}
+  .step .num{display:inline-block; background:var(--accent-deep); color:var(--gold); font-weight:800; width:32px; height:32px; line-height:32px; text-align:center; border-radius:50%; margin-bottom:.6rem; font-family:Arial,Helvetica,sans-serif;}
+  .step h3{font-size:1.15rem; color:var(--accent-dark); margin-bottom:.4rem;}
+  .step p{font-family:Arial,Helvetica,sans-serif; font-size:.96rem; color:#463827;}
+  .start-card{max-width:44rem; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:18px; padding:2.4rem 2.2rem; box-shadow:0 10px 28px rgba(90,60,10,.1); text-align:center;}
+  .start-card h1{font-size:2rem; color:var(--accent-dark); margin-bottom:.7rem;}
+  .start-card p{font-family:Arial,Helvetica,sans-serif; font-size:1.02rem; color:#463827; margin-bottom:.6rem;}
+  .saying{margin-top:1.6rem; font-size:1.3rem; font-weight:700; color:var(--accent-dark); text-align:center;}
+  @media (max-width:640px){ .gallery.six figure:last-child{grid-column:auto;} }
+
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class='brand-name' href='/'>Get It Right Renovations Inc.<span>You dream it, we build it.</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <ul>
-        <li><a href='/'>Home</a></li>
-        <li><a href='/about'>About</a></li>
-        <li><a href='/services'>Services</a></li>
-        <li><a aria-current='page' href='/products'>Products &amp; Packages</a></li>
-        <li><a href='/gallery'>Gallery</a></li>
-        <li><a href='/contact'>Contact</a></li>
-      </ul>
-    </nav>
-    <div class="header-right">
-      <a class="header-phone" href="tel:+18667973667">1-866-797-3667</a>
-      <a class="btn small" href="https://square.link/u/VeZCf7Pg">Book a consultation — Pay by card</a>
-    </div>
+<header>
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="Get It Right Renovations Inc. — home">
+      <img src="images/logo.png" alt="Get It Right Renovations logo">
+      <span>Get It Right <strong>Renovations Inc.</strong></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <a class="call hide-sm" href="tel:+18667973667" aria-label="Call Get It Right Renovations at 1-866-797-3667">📞 1-866-797-3667</a>
   </div>
+  <nav class="main-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/websites">Websites</a></li>
+      <li><a aria-current="page" href="/products">Products &amp; Packages</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a class="btn-nav" href="/contact#ballpark">Free Ballpark Estimate</a></li>
+    </ul>
+  </nav>
 </header>
 
 <section class="hero">
-  <div class="container">
+  <img class="hero-img" src="images/livingroom-marble-fireplace-wall-finished.jpg" alt="Finished living room with marble-look feature wall and linear electric fireplace">
+  <div class="shade"></div>
+  <div class="hero-inner">
+    <div class="kicker">Products &amp; Packages</div>
     <h1>The Get It Right Store</h1>
-    <p class="lede">Products the installers themselves spec — sold by the company, installed and coordinated by the company.</p>
+    <p class="sub">Products the installers themselves spec — sold by the company, installed and coordinated by the company.</p>
+  </div>
+  <div class="hero-points">
+    <span>🔨 <strong>Local 27</strong> signatory</span>
+    <span>Ontario Corporation <strong>#002542194</strong></span>
+    <span>Our installation workmanship is covered by the <strong>workmanship terms</strong> in your written contract</span>
+    <span>Written quotes good for <strong>30 days</strong></span>
   </div>
 </section>
 
-<div class="trust-bar">
-  <ul>
-    <li>Local 27 signatory</li>
-    <li>Ontario Corporation #002542194</li>
-    <li>Our installation workmanship is covered by the workmanship terms in your written contract</li>
-    <li>Written quotes good for 30 days</li>
-  </ul>
-</div>
+<main>
+  <div class="section-head">
+    <div class="kicker">The Store</div>
+    <h2>Shop Products</h2>
+  </div>
+  <div class="panel">
+    <p>Products on this page are sold directly by Get It Right Renovations Inc., except media-room gear in Package 8, which the client buys in the client’s own name — receipts and warranties stay in the client’s name. Every item is checked before it’s listed — spec, current price, certification marks where they apply, and the licensed trade the install needs. How buying works: you pay by card, we source the product from the Canadian supplier named on its card after your payment lands, and the supplier or seller delivers it to your home, coordinated with your install date. We coordinate the timing and do the install — we don’t warehouse or freight products.</p>
+    <p><strong>Paying by card:</strong> You’ll enter the amount from your quote or product card on the secure Square page — we confirm every order by email before anything is sourced.</p>
+  </div>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>Shop Products</h2>
-      <p>Products on this page are sold directly by Get It Right Renovations Inc., except media-room gear in Package 8, which the client buys in the client’s own name — receipts and warranties stay in the client’s name. Every item is checked before it’s listed — spec, current price, certification marks where they apply, and the licensed trade the install needs. How buying works: you pay by card, we source the product from the Canadian supplier named on its card after your payment lands, and the supplier or seller delivers it to your home, coordinated with your install date. We coordinate the timing and do the install — we don’t warehouse or freight products.</p>
-      <p><strong>Paying by card:</strong> You’ll enter the amount from your quote or product card on the secure Square page — we confirm every order by email before anything is sourced.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <figure><img src="https://www.electronicsforless.ca/bmz_cache/5/5734197288403397a6b09d24e40c290f.image.450x242.jpg" alt="Samsung The Terrace 55-inch weather-rated outdoor TV"></figure>
-        <span class="rec-tag">★ Our recommendation — outdoor TVs</span>
+  <div class="cards" style="margin-top:1.3rem;">
+    <div class="card prod">
+      <div class="photo contain"><img src="https://www.electronicsforless.ca/bmz_cache/5/5734197288403397a6b09d24e40c290f.image.450x242.jpg" alt="Samsung The Terrace 55-inch weather-rated outdoor TV"></div>
+      <div class="body">
+<span class="tag tag-rec">★ Our recommendation — outdoor TVs</span>
         <h3>Samsung The Terrace 55" (QN55LST7DAFXZC) — Weather-Rated Outdoor TV</h3>
         <p>For gazebos, patios and outdoor rooms — a TV built to live outside.</p>
         <p class="pkg-price">Price: $3,299.99 CAD — Electronics For Less Canada, read Nov 19, 2026, in stock.</p>
         <p>Sold at Canadian retail, inside a quoted outdoor package — outdoor scope is quoted per site, so this one starts with a consultation.</p>
         <p class="fee-line">Consultation: $150–$500 + HST, credited in full when you sign within 90 days.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <figure><img src="https://multimedia.bbycastatic.ca/multimedia/products/500x500/192/19204/19204134.jpg" alt="Samsung HW-Q600F soundbar with wireless subwoofer"></figure>
-        <h3>Samsung HW-Q600F/ZC — 3.1.2 Dolby Atmos Soundbar + Wireless Subwoofer</h3>
+    </div>
+<div class="card prod">
+      <div class="photo contain"><img src="https://multimedia.bbycastatic.ca/multimedia/products/500x500/192/19204/19204134.jpg" alt="Samsung HW-Q600F soundbar with wireless subwoofer"></div>
+      <div class="body">
+<h3>Samsung HW-Q600F/ZC — 3.1.2 Dolby Atmos Soundbar + Wireless Subwoofer</h3>
         <p>For the Complete-to-Play setup — mounted and tuned in the Setup Visit, not left in a box on the porch.</p>
         <p class="pkg-price">Price: $399.99 CAD — Best Buy Canada, read Nov 19, 2026 (sale price; regular price $699.99).</p>
         <p>Honest note: this bar’s price moves with Best Buy’s sales, and Amazon.ca has matched the sale price some weeks. We check the week of your job and source it where it’s cheaper, after your payment.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/54wERGnT">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/54wERGnT">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <figure><img src="https://image.benq.com/is/image/benqco/tk700i-front?$ResponsivePreset$&amp;fmt=png-alpha" alt="BenQ TK700 4K HDR gaming projector"></figure>
-        <h3>BenQ TK700 — 4K HDR Gaming Projector</h3>
+    </div>
+<div class="card prod">
+      <div class="photo contain"><img src="https://image.benq.com/is/image/benqco/tk700i-front?$ResponsivePreset$&amp;fmt=png-alpha" alt="BenQ TK700 4K HDR gaming projector"></div>
+      <div class="body">
+<h3>BenQ TK700 — 4K HDR Gaming Projector</h3>
         <p>For the outdoor/gazebo standard — big-screen gaming and movie nights outside.</p>
         <p class="pkg-price">Price: $1,500 CAD — DirectDial Canada, read Nov 9, 2026, in stock.</p>
         <p>Canadian retail, sold bundled with the outdoor/gazebo setup quote. Channel prices move — this projector read $1,399.99 at Best Buy Canada in late October 2026 — so we recheck the price at order time.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/54wERGnT">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/54wERGnT">Pay by card</a></p>
       </div>
-
-
-      <div class="card">
-        <figure><img src="https://cdn.shopify.com/s/files/1/0559/0102/8558/files/H6099-KV-m.jpg?v=1762155411&amp;width=800" alt="Govee TV Backlight 3 Lite — TV backlight strip and camera"></figure>
-        <h3>Govee TV Backlight 3 Lite Kit — 11.8ft RGBICW Strip + Camera</h3>
+    </div>
+<div class="card prod">
+      <div class="photo contain"><img src="https://cdn.shopify.com/s/files/1/0559/0102/8558/files/H6099-KV-m.jpg?v=1762155411&amp;width=800" alt="Govee TV Backlight 3 Lite — TV backlight strip and camera"></div>
+      <div class="body">
+<h3>Govee TV Backlight 3 Lite Kit — 11.8ft RGBICW Strip + Camera</h3>
         <p>For every Setup Visit — bias lighting that reacts to what's on screen. The kit adds light bars to the strip and camera.</p>
         <p class="pkg-price">Price: two options. Full Kit with light bars: $199.99 CAD — Amazon.ca, read Nov 7, 2026 (the kit price is rechecked at order time). Base strip + camera (H6099) on its own: $119.99 CAD list — Amazon.ca, read Nov 19, 2026.</p>
         <p>Two options — the base strip + camera, or the full Kit with light bars. We recommend the Kit: the bars carry the light into the room, not just behind the screen. The lighting is fitted inside the Setup Visit.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/54wERGnT">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/54wERGnT">Pay by card</a></p>
       </div>
-
-
-
-      <div class="card">
-        <figure><img src="https://store.flo.com/cdn/shop/files/NEW_FLO-Home-X6-J1772-Silver-Connector-Front-white.jpg?v=1784656683&amp;width=1080" alt="FLO Home X6 smart Level 2 EV charger"></figure>
-        <h3>FLO Home X6 — Smart Level 2 EV Charger</h3>
+    </div>
+<div class="card prod">
+      <div class="photo contain"><img src="https://store.flo.com/cdn/shop/files/NEW_FLO-Home-X6-J1772-Silver-Connector-Front-white.jpg?v=1784656683&amp;width=1080" alt="FLO Home X6 smart Level 2 EV charger"></div>
+      <div class="body">
+<h3>FLO Home X6 — Smart Level 2 EV Charger</h3>
         <p>Designed and manufactured in Canada (Shawinigan, Quebec) — a premium smart Level 2 charger, up to 50A (12 kW), Wi-Fi scheduling in the FLO app, aluminum enclosure rated to −40°C, 5-year warranty.</p>
         <p class="pkg-price">Price: $899.00 CAD — FLO's own store (store.flo.com), read Nov 9, 2026, in stock.</p>
         <p class="trade-line">Installation is electrical work: it is done by a Licensed Electrical Contractor, with ESA notification/inspection and a load calculation first. Get It Right sells the charger and coordinates the install — we don't do the electrical work ourselves.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/54wERGnT">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/54wERGnT">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <figure><img src="https://www.napoleon.com/sites/default/files/styles/gallery_teaser/public/fireplaces_products/NEFB36LCD-MF-Web-Gallery-05-Original_JPG-ElevationXElectric_NEFB36LCD-MF_Prod-Str_Trim_Wood_Lts-Gold_d79ce5a0.jpg?h=561546e2&amp;itok=gshfXtWU" alt="Napoleon Elevation X 36 electric fireplace"></figure>
-        <span class="rec-tag">★ Our recommendation — fireplaces</span>
+    </div>
+<div class="card prod">
+      <div class="photo contain"><img src="https://www.napoleon.com/sites/default/files/styles/gallery_teaser/public/fireplaces_products/NEFB36LCD-MF-Web-Gallery-05-Original_JPG-ElevationXElectric_NEFB36LCD-MF_Prod-Str_Trim_Wood_Lts-Gold_d79ce5a0.jpg?h=561546e2&amp;itok=gshfXtWU" alt="Napoleon Elevation X 36 electric fireplace"></div>
+      <div class="body">
+<span class="tag tag-rec">★ Our recommendation — fireplaces</span>
         <h3>Napoleon Elevation X 36 Electric Fireplace (NEFB36LCD-MF)</h3>
         <p>A built-in electric fireplace with LCD virtual flames and crackling sound — no chimney, no venting, no gas line; 5,000 BTU plug-in or 10,000 BTU when hardwired at 240V, and it frames into the same rough opening as Napoleon's gas models.</p>
         <p class="pkg-price">Price: from $4,019 CAD, base unit — Napoleon (napoleon.com), read Nov 19, 2026. The starting price excludes installation and additional required items.</p>
         <p class="trade-line">Electric, so no licensed-trade install is required beyond normal installation. It plugs into a standard outlet; if it's hardwired instead, that connection is electrical work and is done by a licensed electrician.</p>
         <p class="deliver-line">Delivered by the supplier to your home — we coordinate the date with your install.</p>
         <p class="fee-line">Consultation: $150–$500 + HST, credited in full when you sign within 90 days.</p>
-        <p class="pkg-btn"><a class="btn blue" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-
-
-
-
     </div>
   </div>
-</section>
 
-<section class="section alt">
-  <div class="container">
-    <div class="section-head">
-      <h2>Install Packages</h2>
-      <p>The product is only half the job — a charger needs a load calculation, a hot tub needs a base built for its filled weight. These packages close that gap: we install, coordinate every licensed trade the work needs, and put it in writing.</p>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <span class="rec-tag">★ Our recommendation — media rooms</span>
+  <div class="section-head" style="margin-top:3rem;">
+    <div class="kicker">Packages</div>
+    <h2>Install Packages</h2>
+    <p>The product is only half the job — a charger needs a load calculation, a hot tub needs a base built for its filled weight. These packages close that gap: we install, coordinate every licensed trade the work needs, and put it in writing.</p>
+  </div>
+  <div class="cards">
+    <div class="card prod">
+      
+      <div class="body">
+<span class="tag tag-rec">★ Our recommendation — media rooms</span>
         <h3>Package 8 — Home Theatre &amp; Gaming Room Setup</h3><p class="pkg-price">The media-room gear is priced at current Canadian retail at order time, and every price is confirmed in writing before anything is ordered. <strong>Availability</strong> of consoles and gear is confirmed at order time, never promised in advance. The Setup Visit is billed hourly — see the price basis below — so ask for current pricing when you book. Call toll-free <a href="tel:+18667973667">1-866-797-3667</a> for a free estimate.</p>
         <p><strong>Setup Visit:</strong> TV wall-mounted into studs; soundbar mounted and connected; cords concealed (surface raceway or in-wall low-voltage runs); console and media gear set in, connected, updated and walked through; plug-in bias lighting fitted.</p>
         <p><strong>Room Build:</strong> everything in the Setup Visit plus a custom media wall or built-in cabinetry, acoustic paneling, in-wall speaker wiring, hardwired ethernet to the gaming position, smart lighting scenes and seating platform carpentry. Room Builds start with a paid consultation and are scheduled as full projects.</p>
@@ -219,76 +367,87 @@
         <p><strong>The gear:</strong> the client buys the TV, console and audio gear — receipts in the client's name, and the warranties stay the client's. Mounts, wall boxes and cables we supply are named materials lines at cost on the invoice; ordinary consumables ride inside the visit flat.</p>
         <p class="pkg-price">Price basis: Setup Visit billed hourly at the carpentry band $95–$135/hr — journeyperson-performed work bills the carpentry band, and there is no project minimum on an hourly visit; the quote states the expected hours in writing before the visit. Room Build at carpentry $95–$135/hr; $2,500 project minimum; permits at cost.</p>
         <p class="fee-line">Consultation: $150–$500 + HST, credited in full when you sign within 90 days.</p>
-        <p class="pkg-btn"><a class="btn" href="https://square.link/u/VeZCf7Pg">Pay by card</a> <a class="btn blue" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-call small" href="https://square.link/u/VeZCf7Pg">Pay by card</a> <a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 1 — Sauna Kit + Install</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 1 — Sauna Kit + Install</h3>
         <p>For basements and full-home renovations. We do site prep and a level base; framing, bench and finish carpentry; insulation and vapour control in the sauna room. The sauna kit itself is supplied by the client.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> the dedicated heater circuit — a Licensed Electrical Contractor, ESA-notified, named as its own line on the quote at the electrician's price.</p>
         <p class="pkg-price">Price basis: carpentry $95–$135/hr; coordination/supervision at the general contractor band $115–$150/hr where it applies. $2,500 project minimum; permits at cost.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 2 — Hot Tub Pad &amp; Prep + Delivery Coordination</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 2 — Hot Tub Pad &amp; Prep + Delivery Coordination</h3>
         <p>For decks and full-home projects. We build the base — gravel pad, concrete pad, or deck reinforcement built for the filled weight of the tub — plus privacy screens and fencing carpentry, and coordinate delivery day and placement. Filled-tub loads are calculated, not guessed. The hot tub itself is supplied by the client; fence, enclosure and permit requirements are confirmed with your municipality before quoting.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> the 240V GFCI circuit — a Licensed Electrical Contractor with ESA notification, named as its own line on the quote.</p>
         <p class="pkg-price">Price basis: carpentry $95–$135/hr; coordination at the general contractor band $115–$150/hr. $2,500 project minimum.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 3 — EV Charger Supply + Licensed Install</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 3 — EV Charger Supply + Licensed Install</h3>
         <p>For full-home and commercial clients. We coordinate the whole install and handle the carpentry side — charger mounting, cable management, garage finishes. The charger unit is supplied by the client unless a written quote says we supply it.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> the load calculation, panel work and the charger install itself — a Licensed Electrical Contractor, with ESA notification and inspection. The install is always the licensed contractor's work — never carpenter-installed electrical work.</p>
         <p class="pkg-price">Price basis: coordination at the general contractor band $115–$150/hr (commercial $105–$150/hr); the electrical scope is the Licensed Electrical Contractor's own quoted line. Permits at cost.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 4 — Raised Garden Boxes + Vertical Grow Tower Setup</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 4 — Raised Garden Boxes + Vertical Grow Tower Setup</h3>
         <p>For exterior and deck work — the spring package. Cedar raised boxes built to size, set level, filled and finished; assembly and anchoring of the client's grow tower. The grow tower itself is supplied by the client.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> a dedicated water line or drip feed only if it ties into household plumbing — a licensed plumber. A hose-bib connection is quoted as-is and described honestly as exactly that.</p>
         <p class="pkg-price">Price basis: carpentry $95–$135/hr. Project-class work carries the $2,500 minimum; small streamed builds bill hourly on the rate card instead — the quote says which, in writing.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 5 — Whole-Home Baby Proofing Visit</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 5 — Whole-Home Baby Proofing Visit</h3>
         <p>For new parents and grandparents — one scheduled visit. Furniture and TV anti-tip anchoring into studs; gate hardware at stair tops and bottoms; cabinet and toilet latches; outlet covers; cord management. Hardware is installed to the manufacturer's instructions, and is supplied by the client unless a written quote says we supply it.</p>
         <p class="trade-line"><strong>Licensed work:</strong> none normally required — anything that touches household wiring routes to a Licensed Electrical Contractor and is named on the quote.</p>
         <p class="pkg-price">Price basis: hourly visit work billed at the rate-card band for the work performed — journeyperson-performed work bills at the carpentry band. This is hourly work, not a $2,500-minimum project; the quote states the basis in writing.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 6 — Smart Lighting Package</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 6 — Smart Lighting Package</h3>
         <p>For kitchens, bathrooms and full-home renovations. We do the carpentry side of pot-light layouts in finished ceilings and coordinate the electrical scope as one quoted job with the trades named. Fixtures are selected and supplied by the client.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> all fixture wiring, swap-outs, new circuits and switching — a Licensed Electrical Contractor. If a smart switch needs a neutral or a box change, that is the electrician's line on the quote, in writing.</p>
         <p class="pkg-price">Price basis: carpentry $95–$135/hr; coordination at the general contractor band $115–$150/hr. $2,500 project minimum applies to project-class scopes; permits at cost.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
-      <div class="card">
-        <h3>Package 7 — Smart Home Upgrades</h3>
+    </div>
+<div class="card prod">
+      
+      <div class="body">
+<h3>Package 7 — Smart Home Upgrades</h3>
         <p>For any home — one device or a whole-house setup. Smart lock and door hardware installs; video doorbell and camera mounting (battery/wireless units); smart thermostat swaps where the existing wiring is compatible; device setup, app configuration, and a walkthrough so the household can actually use it all. Devices are supplied by the client.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> anything that touches household wiring — hardwired doorbells/cameras, powered switches and outlets, thermostat installs needing new wiring — a Licensed Electrical Contractor; HVAC-side thermostat work routes to the HVAC trade. Named on the quote, in writing.</p>
         <p class="pkg-price">Price basis: single-device visits bill hourly at the rate-card band for the work performed; whole-home projects at carpentry $95–$135/hr with coordination at the general contractor band $115–$150/hr, and the $2,500 project minimum on project-class scopes. The quote states which basis applies, in writing.</p>
-        <p class="pkg-btn"><a class="btn blue small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
+        <p class="pkg-btn"><a class="btn btn-dark small" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
       </div>
-
     </div>
   </div>
-</section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>How It Works</h2>
-      <p>Our method on every job: read, inspect and inform, give options, handle it in writing, then track and stay in touch.</p>
-    </div>
-    <div class="steps">
+  <div class="section-head" style="margin-top:3rem;">
+    <div class="kicker">Our Method</div>
+    <h2>How It Works</h2>
+    <p>Our method on every job: read, inspect and inform, give options, handle it in writing, then track and stay in touch.</p>
+  </div>
+  <div class="steps">
       <div class="step">
         <span class="num">1</span>
         <h3>We look and inform</h3>
@@ -310,45 +469,63 @@
         <p>We track your order and stay in touch through delivery and install. Products are delivered by the supplier or seller directly to your home, coordinated with your install date — smaller items ship from the seller straight to you. We coordinate the timing and do the install; we don't warehouse or freight products.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="section cta-band">
-  <div class="container">
+  <p class="footnote" style="margin-top:2rem;">The products on this page are sold directly by Get It Right Renovations Inc. Prices are in Canadian dollars, verified on the dates shown on each card, and rechecked at order time — if a supplier's price has moved, we confirm the current price with you before anything is ordered. Product warranties are the manufacturer's; where gear is bought in the client's name, its receipts and warranties stay in the client's name. Our installation workmanship is covered by the workmanship terms in your written contract. Where a licensed trade is legally required (electrical, plumbing, gas), that work is performed by that licensed trade, named in writing on your quote — we coordinate it and stand behind the coordination. Some links elsewhere on this site may be affiliate links: if you buy through one, the retailer may pay us a commission, at no extra cost to you. © 2026 Get It Right Renovations Inc. · Ontario Corporation #002542194.</p>
+
+  <section class="cta-band">
     <h2>Start With a Consultation</h2>
     <p>A full consultation at your property — we measure, inspect, and price your project properly, in writing. The fee is $150–$500 + HST depending on the size of the job, credited in full when you sign within 90 days.</p>
-    <p><a class="btn" href="https://square.link/u/VeZCf7Pg">Pay by card</a></p>
-    <p>Prefer email? Write to us at <a class="mail" href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a> or call <a class="mail" href="tel:+18667973667">1-866-797-3667</a>.</p>
-  </div>
-</section>
+    <div class="cta-row">
+      <a class="btn btn-call" href="https://square.link/u/VeZCf7Pg">Pay by card</a>
+    </div>
+    <p style="margin-top:1.1rem;">Prefer email? Write to us at <a class="mail" href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a> or call <a class="mail" href="tel:+18667973667">1-866-797-3667</a>.</p>
+  </section>
+</main>
 
 <footer class="site-footer">
-  <div class="container">
-    <h3>Get It Right Renovations Inc.</h3>
-    <p>A signatory to Local 27 — unionized craftsmanship. Based in Peel · Serving the Greater Toronto Area (GTA).<br>
-    Phone: <a href="tel:+18667973667">1-866-797-3667</a> · Email: <a href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a> · Web: getitrightrenos.ca<br>
-    Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a> · Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
-    <p>Mailing address: 45 Bramalea Rd, Suite 208 - 598, Brampton, ON L6T 2W4<br>
-    Phone hours: Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
+  <div class="footer-inner">
+    <div class="cols">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="Get It Right Renovations logo">
+        <p style="margin-top:14px;">Get It Right Renovations Inc.<br>A signatory to Local 27 — unionized craftsmanship.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Email: <a href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a></p>
+        <p>Phone: <a href="tel:+18667973667">1-866-797-3667</a></p>
+        <p>Phone hours: Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
+        <p>Mailing address: 45 Bramalea Rd, Suite 208 - 598,<br>Brampton, ON L6T 2W4</p>
+        <p>Based in Peel · Serving the Greater Toronto Area (GTA)</p>
+        <p>Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a><br>Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="/about">About Us</a><br>
+        <a href="/services">Services</a><br>
+        <a href="/gallery">Gallery</a><br>
+        <a href="/contact">Request a Consultation</a></p>
+      </div>
+    </div>
+    <div class="newsletter">
+      <h3>Renovation tips &amp; seasonal offers</h3>
+      <p>Occasional emails with renovation planning tips and seasonal offers. We send only what you sign up for, and you can unsubscribe at any time.</p>
+      <form action="/success" class="newsletter-form" method="POST" name="newsletter">
+        <input type="hidden" name="form-name" value="newsletter">
+        <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
+        <button class="btn small" type="submit">Sign Up</button>
+        <label class="newsletter-consent"><input type="checkbox" name="marketing-consent" value="yes" required> <span>Yes, send me renovation tips and seasonal offers from Get It Right Renovations. I can unsubscribe at any time.</span></label>
+      </form>
+    </div>
     <div class="smallprint">
-      <p>The products on this page are sold directly by Get It Right Renovations Inc. Prices are in Canadian dollars, verified on the dates shown on each card, and rechecked at order time — if a supplier's price has moved, we confirm the current price with you before anything is ordered. Product warranties are the manufacturer's; where gear is bought in the client's name, its receipts and warranties stay in the client's name. Our installation workmanship is covered by the workmanship terms in your written contract. Where a licensed trade is legally required (electrical, plumbing, gas), that work is performed by that licensed trade, named in writing on your quote — we coordinate it and stand behind the coordination. Some links elsewhere on this site may be affiliate links: if you buy through one, the retailer may pay us a commission, at no extra cost to you. © 2026 Get It Right Renovations Inc. · Ontario Corporation #002542194.</p>
+      © 2026 Get It Right Renovations Inc. All rights reserved. · Ontario Corporation #002542194 · <a href="/contact#privacy">Privacy note</a>
     </div>
   </div>
 </footer>
 
-<style>
-  .sticky-call { display: none; }
-  @media (max-width: 859px) {
-    .sticky-call { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: #12222f; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
-    .sticky-call a { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; font-weight: 700; text-decoration: none; color: #fff; }
-    .sticky-call .sc-call { background: #0a9b4d; }
-    .sticky-call .sc-est { background: #0d6fb8; }
-    body { padding-bottom: 66px; }
-  }
-</style>
 <div class="sticky-call">
   <a class="sc-call" href="tel:+18667973667">📞 Call Now</a>
   <a class="sc-est" href="/contact#ballpark">Free Estimate</a>
 </div>
+<script src="script.js"></script>
 </body>
 </html>
