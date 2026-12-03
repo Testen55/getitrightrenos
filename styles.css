@@ -262,3 +262,118 @@ form.newsletter-form input[type="email"] {
   .hero h1 { font-size: 2rem; }
   .hero-inner { padding: 56px 0 52px; }
 }
+
+/* ================= Dec 3, 2026 rebuild — benchmark fixes =================
+   Built against GTA competitor patterns + published conversion research
+   (see BENCHMARK.md). $0 changes only; honest claims preserved. */
+
+/* Anchor targets clear the sticky header */
+html { scroll-padding-top: 96px; }
+
+/* ---------- Header tap-to-call (research: phone above the fold = +40% calls) ---------- */
+.main-nav { margin-left: 0; }
+.header-call {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  color: var(--blue-dark); font-weight: 800; font-size: 1.02rem; text-decoration: none;
+  border: 2px solid var(--green); padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+}
+.header-call:hover { background: var(--green); color: #fff; }
+@media (max-width: 560px) {
+  .header-call { padding: 7px 10px; }
+  .header-call .hc-num { display: none; }
+}
+
+/* ---------- Outline button (secondary CTA on dark bands) ---------- */
+.btn.outline { background: transparent; border: 2px solid #fff; color: #fff; }
+.btn.outline:hover { background: #fff; color: var(--blue-dark); }
+
+/* ---------- Hero motion + CTA pair ---------- */
+.hero { background: #0a2c42; overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: url("images/kitchen-galley-finished-1.jpg") center 62% / cover no-repeat;
+}
+.hero::before { z-index: 1; }
+.hero-inner { z-index: 2; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero-note { margin-top: 16px; font-size: 0.98rem; }
+.hero-note a { color: #fff; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after { animation: heroZoom 26s ease-in-out infinite alternate; }
+  @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .hero-inner > * { animation: fadeUp 0.8s ease both; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.24s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.36s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Reveal on scroll (JS-gated so no-JS still shows content) ---------- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Before / in-progress comparison slider ---------- */
+.ba { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); --pos: 50%; max-width: 860px; background: #000; }
+.ba img { width: 100%; display: block; }
+.ba-top { aspect-ratio: 16 / 10; object-fit: cover; }
+.ba-before-wrap { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-before-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px;
+  background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.45);
+  transform: translateX(-50%); pointer-events: none;
+}
+.ba-handle::after {
+  content: "\2194"; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--green); color: #fff; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem;
+}
+.ba-tag {
+  position: absolute; top: 12px; background: rgba(8,32,48,0.85); color: #fff;
+  font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; pointer-events: none;
+}
+.ba-tag-before { left: 12px; }
+.ba-tag-after { right: 12px; }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+/* ---------- Reviews block ---------- */
+.review-card {
+  background: var(--light); border: 1px solid var(--border); border-left: 5px solid var(--green);
+  border-radius: 12px; padding: 26px 28px; max-width: 760px;
+}
+.review-card .review-quote { font-size: 2.6rem; line-height: 0.6; color: var(--green); font-weight: 800; }
+.review-card blockquote { margin: 10px 0; font-size: 1.18rem; line-height: 1.55; }
+.review-card .review-source { color: var(--muted); font-weight: 600; margin: 0; }
+
+/* ---------- Card hover lift ---------- */
+.card { transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+a.card:hover { transform: translateY(-3px); }
+
+/* ---------- Photo page banner (per-service pages) ---------- */
+.page-banner.photo { position: relative; background-size: cover; background-position: center; }
+.page-banner.photo::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8,32,48,0.88) 0%, rgba(8,32,48,0.55) 65%, rgba(8,32,48,0.3) 100%);
+}
+.page-banner.photo .container { position: relative; }
+
+/* ---------- Sticky mobile call bar (research: 87% of top contractor sites) ---------- */
+.sticky-call { display: none; }
+@media (max-width: 859px) {
+  .sticky-call {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--footer-bg); gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-call a {
+    flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px;
+    font-weight: 700; text-decoration: none; color: #fff;
+  }
+  .sticky-call .sc-call { background: var(--green); }
+  .sticky-call .sc-est { background: var(--blue); }
+  body { padding-bottom: 64px; }
+}

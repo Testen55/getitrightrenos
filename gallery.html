@@ -12,19 +12,20 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Get It Right Renovations Inc. — home">
+    <a aria-label='Get It Right Renovations Inc. — home' class='brand' href='/'>
       <img src="images/logo.png" alt="Get It Right Renovations logo">
     </a>
+    <a class="header-call" href="tel:+18667973667" aria-label="Call Get It Right Renovations at 1-866-797-3667"><span class="hc-icon" aria-hidden="true">📞</span><span class="hc-num">1-866-797-3667</span></a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="products.html">Products &amp; Packages</a></li>
-        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a class="btn small" href="contact.html#ballpark">Free Ballpark Estimate</a></li>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/about'>About</a></li>
+        <li><a href='/services'>Services</a></li>
+        <li><a href='/products'>Products &amp; Packages</a></li>
+        <li><a aria-current='page' href='/gallery'>Gallery</a></li>
+        <li><a href='/contact'>Contact</a></li>
+        <li><a class='btn small' href='/contact#ballpark'>Free Ballpark Estimate</a></li>
       </ul>
     </nav>
   </div>
@@ -144,7 +145,7 @@
   <div class="container">
     <h2>Like What You See?</h2>
     <p>Tell us about your project — we'll walk you through next steps, no pressure, no obligation.</p>
-    <p><a class="btn" href="contact.html#consultation">Request a Consultation</a></p>
+    <p><a class='btn' href='/contact#ballpark'>Get My Free Estimate</a> <a class='btn outline' href='/contact#consultation' style='margin-left:10px;'>Request a Consultation</a></p>
     <p>Prefer email? Write to us at <a class="mail" href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a></p>
   </div>
 </section>
@@ -163,20 +164,20 @@
         <p>Phone hours: Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
         <p>Mailing address: 45 Bramalea Rd, Suite 208 - 598,<br>Brampton, ON L6T 2W4</p>
         <p>Based in Peel · Serving the Greater Toronto Area (GTA)</p>
-        <p>Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a><br>Facebook: Get It Right Renovations</p>
+        <p>Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a><br>Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
       </div>
       <div>
         <h3>Quick Links</h3>
-        <p><a href="about.html">About Us</a><br>
-        <a href="services.html">Services</a><br>
-        <a href="gallery.html">Gallery</a><br>
-        <a href="contact.html">Request a Consultation</a></p>
+        <p><a href='/about'>About Us</a><br>
+        <a href='/services'>Services</a><br>
+        <a href='/gallery'>Gallery</a><br>
+        <a href='/contact'>Request a Consultation</a></p>
       </div>
     </div>
     <div class="newsletter">
       <h3>Renovation tips &amp; seasonal offers</h3>
       <p>Occasional emails with renovation planning tips and seasonal offers. We send only what you sign up for, and you can unsubscribe at any time.</p>
-      <form class="newsletter-form" name="newsletter" method="POST" action="/success.html" data-netlify="true">
+      <form action='/success' class='newsletter-form' method='POST' name='newsletter'>
         <input type="hidden" name="form-name" value="newsletter">
         <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
         <button class="btn small" type="submit">Sign Up</button>
@@ -184,11 +185,16 @@
       </form>
     </div>
     <div class="smallprint">
-      © 2026 Get It Right Renovations Inc. All rights reserved. · Ontario Corporation #002542194 · <a href="contact.html#privacy">Privacy note</a>
+      © 2026 Get It Right Renovations Inc. All rights reserved. · Ontario Corporation #002542194 · <a href='/contact#privacy'>Privacy note</a>
     </div>
   </div>
 </footer>
 
+
+<div class="sticky-call">
+  <a class="sc-call" href="tel:+18667973667">📞 Call Now</a>
+  <a class="sc-est" href="/contact#ballpark">Free Estimate</a>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 // Mobile navigation toggle (site preview)
 (function () {
   var toggle = document.querySelector(".nav-toggle");
@@ -199,5 +201,32 @@
         if (nameInput) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 600);
       });
     }
+  });
+})();
+
+
+/* ------------------------------------------------------------------
+   Reveal-on-scroll + before/in-progress comparison slider
+   (Dec 3, 2026 rebuild — see BENCHMARK.md)
+------------------------------------------------------------------- */
+(function () {
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  document.querySelectorAll("[data-ba]").forEach(function (ba) {
+    var range = ba.querySelector(".ba-range");
+    if (!range) return;
+    function setPos(v) { ba.style.setProperty("--pos", v + "%"); }
+    range.addEventListener("input", function () { setPos(range.value); });
+    setPos(range.value);
   });
 })();

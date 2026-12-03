@@ -89,15 +89,15 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-name" href="index.html">Get It Right Renovations Inc.<span>You dream it, we build it.</span></a>
+    <a class='brand-name' href='/'>Get It Right Renovations Inc.<span>You dream it, we build it.</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="products.html" aria-current="page">Products &amp; Packages</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/about'>About</a></li>
+        <li><a href='/services'>Services</a></li>
+        <li><a aria-current='page' href='/products'>Products &amp; Packages</a></li>
+        <li><a href='/gallery'>Gallery</a></li>
+        <li><a href='/contact'>Contact</a></li>
       </ul>
     </nav>
     <div class="header-right">
@@ -212,7 +212,7 @@
 
       <div class="card">
         <span class="rec-tag">★ Our recommendation — media rooms</span>
-        <h3>Package 8 — Home Theatre &amp; Gaming Room Setup</h3><p class="pkg-price"><strong>Flash sale — November 23–30, 2026:</strong> LG 65" C6 — $1,999.99; PlayStation 5 Pro (PS5 Pro) — $1,099.99; LG S95TR soundbar — $999.99; Setup Visit — $442. <strong>Total: $4,541.97 CAD.</strong></p><p><strong>PS5 Pro availability:</strong> Sold out online at Best Buy Canada as of Nov 22, 2026 — availability confirmed at order time, never promised.</p><p>Prices verified live at Best Buy Canada on Nov 22, 2026. Call toll-free 1-866-797-3667 for a free estimate.</p>
+        <h3>Package 8 — Home Theatre &amp; Gaming Room Setup</h3><p class="pkg-price">The media-room gear is priced at current Canadian retail at order time, and every price is confirmed in writing before anything is ordered. <strong>Availability</strong> of consoles and gear is confirmed at order time, never promised in advance. The Setup Visit is billed hourly — see the price basis below — so ask for current pricing when you book. Call toll-free <a href="tel:+18667973667">1-866-797-3667</a> for a free estimate.</p>
         <p><strong>Setup Visit:</strong> TV wall-mounted into studs; soundbar mounted and connected; cords concealed (surface raceway or in-wall low-voltage runs); console and media gear set in, connected, updated and walked through; plug-in bias lighting fitted.</p>
         <p><strong>Room Build:</strong> everything in the Setup Visit plus a custom media wall or built-in cabinetry, acoustic paneling, in-wall speaker wiring, hardwired ethernet to the gaming position, smart lighting scenes and seating platform carpentry. Room Builds start with a paid consultation and are scheduled as full projects.</p>
         <p class="trade-line"><strong>Licensed partner does:</strong> any new receptacle, circuit or in-wall power work — a Licensed Electrical Contractor, under ESA rules. Low-voltage runs (HDMI, speaker wire, ethernet) are carpentry-side; in-wall cable is FT4-rated.</p>
@@ -326,7 +326,8 @@
   <div class="container">
     <h3>Get It Right Renovations Inc.</h3>
     <p>A signatory to Local 27 — unionized craftsmanship. Based in Peel · Serving the Greater Toronto Area (GTA).<br>
-    Phone: <a href="tel:+18667973667">1-866-797-3667</a> · Email: <a href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a> · Web: getitrightrenos.ca</p>
+    Phone: <a href="tel:+18667973667">1-866-797-3667</a> · Email: <a href="mailto:getitrightrenos@gmail.com">getitrightrenos@gmail.com</a> · Web: getitrightrenos.ca<br>
+    Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a> · Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
     <p>Mailing address: 45 Bramalea Rd, Suite 208 - 598, Brampton, ON L6T 2W4<br>
     Phone hours: Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
     <div class="smallprint">
@@ -335,5 +336,19 @@
   </div>
 </footer>
 
+<style>
+  .sticky-call { display: none; }
+  @media (max-width: 859px) {
+    .sticky-call { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: #12222f; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+    .sticky-call a { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; font-weight: 700; text-decoration: none; color: #fff; }
+    .sticky-call .sc-call { background: #0a9b4d; }
+    .sticky-call .sc-est { background: #0d6fb8; }
+    body { padding-bottom: 66px; }
+  }
+</style>
+<div class="sticky-call">
+  <a class="sc-call" href="tel:+18667973667">📞 Call Now</a>
+  <a class="sc-est" href="/contact#ballpark">Free Estimate</a>
+</div>
 </body>
 </html>

@@ -13,19 +13,20 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Get It Right Renovations Inc. — home">
+    <a aria-label='Get It Right Renovations Inc. — home' class='brand' href='/'>
       <img src="images/logo.png" alt="Get It Right Renovations logo">
     </a>
+    <a class="header-call" href="tel:+18667973667" aria-label="Call Get It Right Renovations at 1-866-797-3667"><span class="hc-icon" aria-hidden="true">📞</span><span class="hc-num">1-866-797-3667</span></a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="products.html">Products &amp; Packages</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
-        <li><a class="btn small" href="contact.html#ballpark">Free Ballpark Estimate</a></li>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/about'>About</a></li>
+        <li><a href='/services'>Services</a></li>
+        <li><a href='/products'>Products &amp; Packages</a></li>
+        <li><a href='/gallery'>Gallery</a></li>
+        <li><a aria-current='page' href='/contact'>Contact</a></li>
+        <li><a class='btn small' href='/contact#ballpark'>Free Ballpark Estimate</a></li>
       </ul>
     </nav>
   </div>
@@ -70,7 +71,7 @@
         <p class="est-range"></p>
         <p class="est-for"></p>
         <p class="est-disclaimer">Ballpark only — this is not a quote. Your exact price is confirmed at your full consultation, and written quotes are valid for 30 days from the date of issue. Ballpark figures exclude HST, permit fees and any third-party or consultant fees; if those apply to your project they are confirmed in writing before any work is booked.</p>
-        <a class="btn est-cta" href="contact.html">Get my detailed estimate</a>
+        <a class='btn est-cta' href='/contact'>Get my detailed estimate</a>
       </div>
     </div>
 
@@ -85,7 +86,7 @@
       <div class="form-wrap">
         <h2>Request a Consultation</h2>
         <p>We review every request and reply when we've had a proper look — usually within 2 business days. The few questions below help us give you a useful first reply — the more you tell us, the better the answer.</p>
-        <form class="consultation" name="consultation" method="POST" action="/success.html" data-netlify="true">
+        <form action='/success' class='consultation' method='POST' name='consultation'>
           <input type="hidden" name="form-name" value="consultation">
           <div>
             <label for="field-name">Your Name *</label>
@@ -96,8 +97,8 @@
             <input id="field-email" type="email" name="email" required autocomplete="email">
           </div>
           <div>
-            <label for="field-phone">Phone *</label>
-            <input id="field-phone" type="tel" name="phone" required autocomplete="tel">
+            <label for="field-phone">Phone <span class="optional">(optional — email works too)</span></label>
+            <input id="field-phone" type="tel" name="phone" autocomplete="tel">
           </div>
           <div>
             <label for="field-service">Service</label>
@@ -120,8 +121,8 @@
             <input id="field-location" type="text" name="project-location" required autocomplete="address-level2" placeholder="e.g. Brampton, Mississauga, Toronto">
           </div>
           <div>
-            <label for="field-budget">Budget range *</label>
-            <select id="field-budget" name="budget-range" required>
+            <label for="field-budget">Budget range <span class="optional">(optional)</span></label>
+            <select id="field-budget" name="budget-range">
               <option value="">Select a range…</option>
               <option>Under $10,000</option>
               <option>$10,000–$25,000</option>
@@ -132,8 +133,8 @@
             </select>
           </div>
           <div>
-            <label for="field-timeline">Timeline *</label>
-            <select id="field-timeline" name="timeline" required>
+            <label for="field-timeline">Timeline <span class="optional">(optional)</span></label>
+            <select id="field-timeline" name="timeline">
               <option value="">Select a timeline…</option>
               <option>Ready to start now</option>
               <option>1–3 months</option>
@@ -176,7 +177,7 @@
         <p><strong>Phone hours:</strong> Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
         <p><strong>Mailing address:</strong> 45 Bramalea Rd, Suite 208 - 598, Brampton, ON L6T 2W4</p>
         <p><strong>Service area:</strong> Based in Peel — serving the Greater Toronto Area (GTA)</p>
-        <p><strong>Social:</strong> Instagram <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a> · Facebook: Get It Right Renovations</p>
+        <p><strong>Social:</strong> Instagram <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a> · Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
         <p>We review every request and reply when we've had a proper look — usually within 2 business days. This is not an emergency service: if your project involves active water, heat, electrical or structural risk, contact the appropriate emergency or utility service first.</p>
       </div>
     </div>
@@ -234,20 +235,20 @@
         <p>Phone hours: Monday–Friday, 9 a.m.–5 p.m. Eastern</p>
         <p>Mailing address: 45 Bramalea Rd, Suite 208 - 598,<br>Brampton, ON L6T 2W4</p>
         <p>Based in Peel · Serving the Greater Toronto Area (GTA)</p>
-        <p>Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a><br>Facebook: Get It Right Renovations</p>
+        <p>Instagram: <a href="https://www.instagram.com/getitrightrenos">@getitrightrenos</a><br>Facebook: <a href="https://www.facebook.com/people/Get-It-Right-Renovations-Inc/61579078193034/" target="_blank" rel="noopener">Get It Right Renovations Inc.</a></p>
       </div>
       <div>
         <h3>Quick Links</h3>
-        <p><a href="about.html">About Us</a><br>
-        <a href="services.html">Services</a><br>
-        <a href="gallery.html">Gallery</a><br>
-        <a href="contact.html">Request a Consultation</a></p>
+        <p><a href='/about'>About Us</a><br>
+        <a href='/services'>Services</a><br>
+        <a href='/gallery'>Gallery</a><br>
+        <a href='/contact'>Request a Consultation</a></p>
       </div>
     </div>
     <div class="newsletter">
       <h3>Renovation tips &amp; seasonal offers</h3>
       <p>Occasional emails with renovation planning tips and seasonal offers. We send only what you sign up for, and you can unsubscribe at any time.</p>
-      <form class="newsletter-form" name="newsletter" method="POST" action="/success.html" data-netlify="true">
+      <form action='/success' class='newsletter-form' method='POST' name='newsletter'>
         <input type="hidden" name="form-name" value="newsletter">
         <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
         <button class="btn small" type="submit">Sign Up</button>
@@ -255,11 +256,16 @@
       </form>
     </div>
     <div class="smallprint">
-      © 2026 Get It Right Renovations Inc. All rights reserved. · Ontario Corporation #002542194 · <a href="contact.html#privacy">Privacy note</a>
+      © 2026 Get It Right Renovations Inc. All rights reserved. · Ontario Corporation #002542194 · <a href='/contact#privacy'>Privacy note</a>
     </div>
   </div>
 </footer>
 
+
+<div class="sticky-call">
+  <a class="sc-call" href="tel:+18667973667">📞 Call Now</a>
+  <a class="sc-est" href="/contact#ballpark">Free Estimate</a>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
